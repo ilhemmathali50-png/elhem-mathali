@@ -1022,8 +1022,8 @@ function setupBouquetSurprise(){
 }
 
 function init(){renderProjects();renderLogos();setupScrollTrail();setupContactToast();setupBouquetSurprise();setupClientCapture();
- $('#playWelcome').addEventListener('click',()=>enterApp('editions'));
- $('#skipWelcome').addEventListener('click',()=>enterApp('editions'));$('#skipIntro').addEventListener('click',()=>enterApp());$('#introFilm').addEventListener('ended',()=>enterApp());
+ $('#playWelcome').addEventListener('click',()=>enterApp('logos'));
+ $('#skipWelcome').addEventListener('click',()=>enterApp('logos'));$('#skipIntro').addEventListener('click',()=>enterApp());$('#introFilm').addEventListener('ended',()=>enterApp());
  $('#logoHome').addEventListener('click',()=>switchView('editions'));$('#topContact').addEventListener('click',()=>switchView('contact'));$('#backToBook').addEventListener('click',()=>switchView('editions'));$('#nextCase').addEventListener('click',()=>openProject(currentProject+1));$('#aboutContact').addEventListener('click',()=>switchView('contact'));$('#serviceContact').addEventListener('click',()=>switchView('contact'));$('#filmToBook').addEventListener('click',()=>switchView('editions'));
  $$('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.nav)));
  const params=new URL(location.href).searchParams;
@@ -1037,7 +1037,7 @@ function init(){renderProjects();renderLogos();setupScrollTrail();setupContactTo
      const logoTile=document.querySelector('.logos-view [data-lg-item="elya-natura"]');
      if(logoTile)logoTile.click();
    }
- }else enterApp('editions');
+ }else {showOnly('welcome');}
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1094,7 +1094,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #app .sommaire-arrow{position:absolute;bottom:20px;right:16px}
 #app .sommaire-open-label{color:#A42E48}
 @media(max-width:680px){#app .portfolio-top-frame{display:block}#app .app-header{height:52px}#app .bottom-nav{overflow:auto;justify-content:space-between}#app .bottom-nav button{font-size:11px}.editorial-home{grid-template-columns:1fr}.editorial-portrait{min-height:270px;grid-row:1}.editorial-copy{padding:25px}.editorial-copy p{font-size:14px}#app .sommaire-list{grid-template-columns:1fr;gap:18px}.selected-heading{margin-top:32px}}
-</style></head>
+</style><style>[hidden]{display:none!important}#welcome.onboard:not([hidden]){max-width:none}#app .selected-heading{margin-top:12px}#app .bottom-nav button[aria-current="page"]{background:#A42E48;color:#fff;border-radius:22px}#app .bottom-nav button{padding:8px 12px}#app .bottom-nav{flex:2}#welcome .welcome-photo{min-height:240px}</style></head>
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
 <!-- 02. Welcome with actual portrait and a deliberate CTA -->
@@ -1113,15 +1113,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="portfolio-top-frame" aria-label="En-tête et navigation">
 <header class="app-header"><button type="button" class="em-link" id="logoHome" aria-label="Ouvrir les éditions">Elhem Matheli</button><span class="top-identity">THE CREATIVE EDITIONS</span><button type="button" class="header-contact" id="topContact" aria-label="Démarrer un projet">Contact</button></header>
 <nav class="bottom-nav" aria-label="Navigation principale">
-<button type="button" data-nav="editions" aria-current="page" title="Sommaire">Sommaire</button>
 <button type="button" data-nav="logos" title="Logos">Logos</button>
-<button type="button" data-nav="divers" title="Divers">Divers</button>
+<button type="button" data-nav="editions" aria-current="page" title="Chartes graphiques">Chartes graphiques</button>
+<button type="button" data-nav="divers" title="Créations digitales">Créations</button>
 <button type="button" data-nav="about" title="À propos">À propos</button>
 </nav>
 </div>
 <main id="main">
 <section class="app-view editions-view" data-view="editions">
- <section class="editorial-home"><div class="editorial-copy"><span class="eyebrow">DESIGN INDÉPENDANT · TUNISIE</span><h1>Donner du sens.<br><em>Créer du caractère.</em></h1><p>Identités visuelles, packaging et expériences digitales conçus autour de votre marque.</p><a href="#selected-work" class="editorial-cta">Explorer mes réalisations ↓</a></div><figure class="editorial-portrait"><img data-asset="cover" alt="Portrait d’Elhem Matheli"><figcaption>Création & stratégie visuelle</figcaption></figure></section><div class="selected-heading" id="selected-work"><h2>Projets sélectionnés</h2><span id="editionCount">04 PROJETS</span></div><div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
+ <div class="selected-heading" id="selected-work"><h2>Branding &amp; Packaging</h2><span id="editionCount">04 PROJETS</span></div><div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
 
  <section id="clientReview" class="client-review client-review--simple" aria-labelledby="clientReviewTitle">
   <header class="review-simple-head">
