@@ -459,7 +459,7 @@ const projects=[
  {id:'metallux',name:'MÉTALLUX',type:'Identité visuelle · Industrie',theme:'#122E45',paper:'#E6ECF5',sprite:3}
 ];
 let currentProject=0;let activeView='editions';let timer;
-function showOnly(id){['welcome','intro','app'].forEach(key=>{$('#'+key).hidden=key!==id});if(id==='app')window.scrollTo({top:0,behavior:'instant'});}
+function showOnly(id){['splash','welcome','intro','app'].forEach(key=>{$('#'+key).hidden=key!==id});if(id==='app')window.scrollTo({top:0,behavior:'instant'});}
 function enterWelcome(){clearTimeout(timer);showOnly('welcome')}
 function enterIntro(){
  if($('#welcome').hidden)return;
@@ -1037,7 +1037,7 @@ function init(){renderProjects();renderLogos();setupScrollTrail();setupContactTo
      const logoTile=document.querySelector('.logos-view [data-lg-item="elya-natura"]');
      if(logoTile)logoTile.click();
    }
- }else {showOnly('welcome');}
+ }else {showOnly('splash');timer=setTimeout(enterWelcome,1100);}
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1098,10 +1098,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
 <!-- 02. Welcome with actual portrait and a deliberate CTA -->
-<section id="welcome" class="onboard welcome" aria-label="Welcome">
+<section id="splash" class="onboard splash" aria-label="Chargement" hidden><div class="splash-center"><span style="font:600 16px Manrope,sans-serif;color:#A42E48">Elhem Matheli</span><span class="fine-rule"></span></div></section><section id="welcome" class="onboard welcome" aria-label="Welcome" hidden>
   <img class="welcome-photo" data-asset="cover" alt="Portrait d’Elhem Matheli" fetchpriority="high">
   <div class="welcome-vignette"></div><div class="welcome-top"><span class="logo-light">Elhem Matheli</span><button id="skipWelcome" type="button" class="welcome-skip">Passer</button></div>
-  <div class="welcome-bottom"><span class="micro-label">DESIGN · STRATÉGIE · CRÉATION</span><h1>Des idées qui prennent <em>forme.</em></h1><p>Branding, packaging et expériences digitales. Découvrez mes projets et les choix créatifs qui leur donnent du sens.</p><button id="playWelcome" type="button" class="primary-button">Découvrir mes projets</button></div>
+  <div class="welcome-bottom"><span class="micro-label">DESIGN · STRATÉGIE · CRÉATION</span><h1>Bienvenue dans mon <em>univers créatif.</em></h1><p>Branding, packaging et expériences digitales. Découvrez mes projets et les choix créatifs qui leur donnent du sens.</p><button id="playWelcome" type="button" class="primary-button">Découvrir mon portfolio</button></div>
 </section>
 <!-- Full-screen intro film, without overlaid phrases or text -->
 <section id="intro" class="onboard intro-screen intro-fullscreen" aria-label="Vidéo de présentation" hidden>
