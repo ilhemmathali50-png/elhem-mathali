@@ -1037,7 +1037,7 @@ function init(){renderProjects();renderLogos();setupScrollTrail();setupContactTo
      const logoTile=document.querySelector('.logos-view [data-lg-item="elya-natura"]');
      if(logoTile)logoTile.click();
    }
- }else showOnly('welcome');
+ }else enterApp('editions');
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -1066,7 +1066,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #welcome .welcome-photo{grid-column:2;grid-row:2;width:100%;height:100%;max-height:calc(100dvh - 85px);object-fit:cover}
 #welcome .welcome-bottom{grid-column:1;grid-row:2;align-self:center;padding:48px 10%;background:radial-gradient(ellipse at bottom left,#E8C7CC80,transparent 65%),#FAF7F2}
 }
-</style><style>.category-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 12px;font-size:14px}.category-heading span{font-size:12px;color:#625d62}.category-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-bottom:22px}.category-carousel button{flex:0 0 clamp(155px,27%,250px);scroll-snap-align:start;min-height:116px;text-align:left;padding:18px;border:0;border-radius:18px;background:#E8C7CC;color:#2D2A2E;font-size:12px}.category-carousel button:nth-child(2){background:#C9B3F4}.category-carousel button:nth-child(3){background:#BFD7EA}.category-carousel button:nth-child(4){background:#A42E48;color:white}.category-carousel strong{display:block;font-size:17px;line-height:1.3;margin-top:14px}.category-carousel button:hover{outline:2px solid #A42E48;outline-offset:-2px}.sommaire-meta>span{font-size:13px!important}.sommaire-meta strong{line-height:1.2}.sommaire-open-label{font-weight:700}.app-header .em-link{width:auto!important;white-space:nowrap}.app-header .header-contact{width:auto!important;padding:0 16px!important;border-radius:24px!important}@media(min-width:730px){.app-shell{max-width:1320px}.app-view{padding:40px 5%}.sommaire-list{gap:20px}.sommaire-item{min-height:175px}.category-carousel button{flex:1 0 20%}}</style></head>
+</style><style>.category-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 12px;font-size:14px}.category-heading span{font-size:12px;color:#625d62}.category-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-bottom:22px}.category-carousel button{flex:0 0 clamp(155px,27%,250px);scroll-snap-align:start;min-height:116px;text-align:left;padding:18px;border:0;border-radius:18px;background:#E8C7CC;color:#2D2A2E;font-size:12px}.category-carousel button:nth-child(2){background:#C9B3F4}.category-carousel button:nth-child(3){background:#BFD7EA}.category-carousel button:nth-child(4){background:#A42E48;color:white}.category-carousel strong{display:block;font-size:17px;line-height:1.3;margin-top:14px}.category-carousel button:hover{outline:2px solid #A42E48;outline-offset:-2px}.sommaire-meta>span{font-size:13px!important}.sommaire-meta strong{line-height:1.2}.sommaire-open-label{font-weight:700}.app-header .em-link{width:auto!important;white-space:nowrap}.app-header .header-contact{width:auto!important;padding:0 16px!important;border-radius:24px!important}@media(min-width:730px){.app-shell{max-width:1320px}.app-view{padding:40px 5%}.sommaire-list{gap:20px}.sommaire-item{min-height:175px}.category-carousel button{flex:1 0 20%}}</style><style>
+/* V3 editorial website: one entry, one navigation, one project gallery */
+#app .portfolio-top-frame{position:sticky!important;top:0;z-index:20;background:#FAF7F2;display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #e6dce0}
+#app .app-header{position:static!important;flex:1;border:0;background:transparent!important;min-width:200px;height:65px;padding:12px 5%}
+#app .bottom-nav{position:static!important;flex:1;max-width:none;width:auto;background:transparent!important;box-shadow:none;border:0;padding:4px 5%;gap:6px;backdrop-filter:none}
+#app .bottom-nav button{font-size:12px;min-height:40px;white-space:nowrap}
+#app .app-header .em-link{font:600 14px/1.4 var(--sans)!important}
+#app .app-view{padding:24px 5% 50px}
+.editorial-home{display:grid;grid-template-columns:1.15fr .85fr;gap:0;overflow:hidden;border-radius:26px;background:#E8C7CC;min-height:390px}
+.editorial-copy{padding:clamp(24px,5vw,76px);align-self:center}
+.editorial-copy h1{font:400 clamp(38px,5.6vw,82px)/1.02 var(--serif);letter-spacing:-.055em;margin:20px 0;color:#2D2A2E}
+.editorial-copy h1 em{color:#A42E48;font-weight:400}
+.editorial-copy p{font-size:16px;line-height:1.7;max-width:460px}
+.editorial-cta{display:inline-block;background:#A42E48;color:white;padding:15px 22px;border-radius:30px;font-size:13px;font-weight:700;margin-top:12px}
+.editorial-portrait{margin:0;position:relative;min-height:300px;background:#C9B3F4}
+.editorial-portrait img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center 35%}
+.editorial-portrait figcaption{position:absolute;bottom:15px;right:15px;background:#FAF7F2;padding:9px 13px;border-radius:20px;font-size:11px}
+.selected-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 20px;scroll-margin-top:130px}
+.selected-heading h2{font:400 clamp(29px,4vw,49px)/1.1 var(--serif);margin:0}
+.selected-heading span{font-size:11px;color:#625d62}
+#app .sommaire-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#app .sommaire-item{display:flex;flex-direction:column;align-items:stretch;gap:0;height:auto;min-height:0;border-radius:20px;background:#fffdfa;box-shadow:none;position:relative}
+#app .sommaire-cover{height:auto;aspect-ratio:1.25;flex:none;border-radius:18px 18px 0 0}
+#app .sommaire-meta{padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+#app .sommaire-meta strong{font-size:clamp(22px,3vw,35px)}
+#app .sommaire-arrow{position:absolute;bottom:20px;right:16px}
+#app .sommaire-open-label{color:#A42E48}
+@media(max-width:680px){#app .portfolio-top-frame{display:block}#app .app-header{height:52px}#app .bottom-nav{overflow:auto;justify-content:space-between}#app .bottom-nav button{font-size:11px}.editorial-home{grid-template-columns:1fr}.editorial-portrait{min-height:270px;grid-row:1}.editorial-copy{padding:25px}.editorial-copy p{font-size:14px}#app .sommaire-list{grid-template-columns:1fr;gap:18px}.selected-heading{margin-top:32px}}
+</style></head>
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
 <!-- 02. Welcome with actual portrait and a deliberate CTA -->
@@ -1077,7 +1105,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <!-- Full-screen intro film, without overlaid phrases or text -->
 <section id="intro" class="onboard intro-screen intro-fullscreen" aria-label="Vidéo de présentation" hidden>
-  <video id="introFilm" controls playsinline webkit-playsinline preload="auto" data-poster="cover" aria-label="Présentation vidéo d'Elhem Matheli"><source data-asset="video" type="video/mp4">Votre navigateur ne peut pas lire cette vidéo.</video>
+  <video id="introFilm" controls playsinline webkit-playsinline preload="none" data-poster="cover" aria-label="Présentation vidéo d'Elhem Matheli"><source data-asset="video" type="video/mp4">Votre navigateur ne peut pas lire cette vidéo.</video>
   <button id="skipIntro" class="intro-exit" type="button" aria-label="Passer la vidéo et voir les projets">Passer</button>
 </section>
 <!-- 04. Actual app and bottom navigation -->
@@ -1093,13 +1121,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <main id="main">
 <section class="app-view editions-view" data-view="editions">
- <div class="sommaire-head">
-  <span class="eyebrow">THE CREATIVE EDITIONS · VOL. 01</span>
-  <h2>Sommaire</h2>
-  <p>Découvrez les projets, leurs concepts et leurs applications visuelles.</p>
-  <div class="sommaire-rule"><span></span><small id="editionCount">04 PROJETS</small></div>
- </div>
- <div class="category-heading"><strong>Explorer le portfolio</strong><span>Choisissez un univers</span></div><div class="category-carousel" aria-label="Catégories"><button data-category="editions">01 <strong>Branding & packaging</strong></button><button data-category="logos">02 <strong>Identités & logos</strong></button><button data-category="divers">03 <strong>Créations & contenus</strong></button><button data-category="about">04 <strong>À propos & digital</strong></button></div><div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
+ <section class="editorial-home"><div class="editorial-copy"><span class="eyebrow">DESIGN INDÉPENDANT · TUNISIE</span><h1>Donner du sens.<br><em>Créer du caractère.</em></h1><p>Identités visuelles, packaging et expériences digitales conçus autour de votre marque.</p><a href="#selected-work" class="editorial-cta">Explorer mes réalisations ↓</a></div><figure class="editorial-portrait"><img data-asset="cover" alt="Portrait d’Elhem Matheli"><figcaption>Création & stratégie visuelle</figcaption></figure></section><div class="selected-heading" id="selected-work"><h2>Projets sélectionnés</h2><span id="editionCount">04 PROJETS</span></div><div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
 
  <section id="clientReview" class="client-review client-review--simple" aria-labelledby="clientReviewTitle">
   <header class="review-simple-head">
@@ -1166,7 +1188,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      </div>
    </div>
  </dialog>
- <div class="sommaire-foot"><span>THE CREATIVE EDITIONS</span><i>Every brand has its own story</i></div>
+ 
 </section>
 <section class="app-view detail-view" data-view="detail" hidden><button type="button" id="backToBook" class="return-link">Retour au livre</button><div id="detailContent"></div><button type="button" class="outline-button detail-next" id="nextCase">Next edition</button></section>
 <section class="app-view logos-view" data-view="logos" hidden><div class="section-intro"><div class="eyebrow">THE LOGO ATELIER</div><h2>Little marks.<br><em>Big ideas</em></h2><p>Une sélection de logos, identités et recherches graphiques</p></div><div class="logo-grid" id="logoGrid"></div><div class="editorial-note">Certains projets sont des recherches graphiques. La présence d’une marque connue ne signifie pas une collaboration officielle</div></section>
