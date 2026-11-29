@@ -478,7 +478,7 @@ function renderProjects(){
  const header=$('#editionCount');if(header)header.textContent=String(projects.length).padStart(2,'0')+' PROJETS';
  area.innerHTML=projects.map((p,i)=>`<button class="sommaire-item" type="button" data-project="${i}" aria-label="Ouvrir la charte graphique de ${p.name}" style="--project-color:${p.theme};--project-paper:${p.paper}">
  <span class="sommaire-cover sommaire-cover-${p.sprite}" aria-hidden="true"></span>
- <span class="sommaire-meta"><small>ÉDITION ${String(i+1).padStart(2,'0')}</small><strong>${p.name}</strong><span>${p.type}</span><span class="sommaire-open-label">Voir la charte</span></span>
+ <span class="sommaire-meta"><small>ÉDITION ${String(i+1).padStart(2,'0')}</small><strong>${p.name}</strong><span>${p.type}</span><span class="sommaire-open-label">Découvrir le projet</span></span>
  <span class="sommaire-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
  </button>`).join('');
  $$('[data-project]',area).forEach(b=>b.addEventListener('click',()=>openProject(Number(b.dataset.project))));
@@ -1022,7 +1022,7 @@ function setupBouquetSurprise(){
 }
 
 function init(){renderProjects();renderLogos();setupScrollTrail();setupContactToast();setupBouquetSurprise();setupClientCapture();
- $('#playWelcome').addEventListener('click',enterIntro);
+ $('#playWelcome').addEventListener('click',()=>enterApp('editions'));
  $('#skipWelcome').addEventListener('click',()=>enterApp('editions'));$('#skipIntro').addEventListener('click',()=>enterApp());$('#introFilm').addEventListener('ended',()=>enterApp());
  $('#logoHome').addEventListener('click',()=>switchView('editions'));$('#topContact').addEventListener('click',()=>switchView('contact'));$('#backToBook').addEventListener('click',()=>switchView('editions'));$('#nextCase').addEventListener('click',()=>openProject(currentProject+1));$('#aboutContact').addEventListener('click',()=>switchView('contact'));$('#serviceContact').addEventListener('click',()=>switchView('contact'));$('#filmToBook').addEventListener('click',()=>switchView('editions'));
  $$('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.nav)));
@@ -1044,14 +1044,36 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
-</head>
+<style>
+/* V2: editorial welcome, responsive and video-free entry */
+#welcome{background:#FAF7F2;color:#2D2A2E;overflow:auto}
+#welcome .welcome-photo{position:relative;inset:auto;width:100%;height:43svh;object-fit:cover;object-position:center 35%;animation:none}
+#welcome .welcome-vignette{display:none}
+#welcome .welcome-top{position:relative;inset:auto;padding:16px 6%;background:#FAF7F2;order:-1}
+#welcome{display:flex;flex-direction:column}
+#welcome .logo-light,.app-header .em-link{font:600 14px/1.4 var(--sans)!important;letter-spacing:0!important;color:#2D2A2E!important}
+#welcome .welcome-skip{background:#E8C7CC;color:#2D2A2E}
+#welcome .welcome-bottom{position:relative;inset:auto;padding:24px 7% 36px;animation:none}
+#welcome .micro-label{color:#A42E48;font-size:11px}
+#welcome h1{font-size:clamp(38px,6vw,78px);line-height:1.04;color:#2D2A2E;text-shadow:none;max-width:680px}
+#welcome h1 em{color:#A42E48}
+#welcome .welcome-bottom p{font:400 16px/1.65 var(--sans);color:#514B50;max-width:490px}
+#welcome #playWelcome{background:#A42E48;animation:none;box-shadow:none}
+.app-header .top-identity{display:none}
+.app-header{background:#FAF7F2}
+@media(min-width:730px){#welcome.onboard{left:0!important;width:100%!important;transform:none!important;border:0;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;min-height:100dvh;align-items:stretch}
+#welcome .welcome-top{grid-column:1/-1;padding:24px 5%}
+#welcome .welcome-photo{grid-column:2;grid-row:2;width:100%;height:100%;max-height:calc(100dvh - 85px);object-fit:cover}
+#welcome .welcome-bottom{grid-column:1;grid-row:2;align-self:center;padding:48px 10%;background:radial-gradient(ellipse at bottom left,#E8C7CC80,transparent 65%),#FAF7F2}
+}
+</style><style>.category-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 12px;font-size:14px}.category-heading span{font-size:12px;color:#625d62}.category-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-bottom:22px}.category-carousel button{flex:0 0 clamp(155px,27%,250px);scroll-snap-align:start;min-height:116px;text-align:left;padding:18px;border:0;border-radius:18px;background:#E8C7CC;color:#2D2A2E;font-size:12px}.category-carousel button:nth-child(2){background:#C9B3F4}.category-carousel button:nth-child(3){background:#BFD7EA}.category-carousel button:nth-child(4){background:#A42E48;color:white}.category-carousel strong{display:block;font-size:17px;line-height:1.3;margin-top:14px}.category-carousel button:hover{outline:2px solid #A42E48;outline-offset:-2px}.sommaire-meta>span{font-size:13px!important}.sommaire-meta strong{line-height:1.2}.sommaire-open-label{font-weight:700}.app-header .em-link{width:auto!important;white-space:nowrap}.app-header .header-contact{width:auto!important;padding:0 16px!important;border-radius:24px!important}@media(min-width:730px){.app-shell{max-width:1320px}.app-view{padding:40px 5%}.sommaire-list{gap:20px}.sommaire-item{min-height:175px}.category-carousel button{flex:1 0 20%}}</style></head>
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
 <!-- 02. Welcome with actual portrait and a deliberate CTA -->
 <section id="welcome" class="onboard welcome" aria-label="Welcome">
   <img class="welcome-photo" data-asset="cover" alt="Portrait d’Elhem Matheli" fetchpriority="high">
-  <div class="welcome-vignette"></div><div class="welcome-top"><span class="logo-light">em.</span><button id="skipWelcome" type="button" class="welcome-skip">Skip</button></div>
-  <div class="welcome-bottom"><span class="micro-label">ELHEM MATHELI · BRAND & PACKAGING DESIGNER</span><h1>Welcome to my<br><em>creative world</em></h1><p>Where ideas become visual stories</p><button id="playWelcome" type="button" class="primary-button">Découvrir mon univers</button></div>
+  <div class="welcome-vignette"></div><div class="welcome-top"><span class="logo-light">Elhem Matheli</span><button id="skipWelcome" type="button" class="welcome-skip">Passer</button></div>
+  <div class="welcome-bottom"><span class="micro-label">DESIGN · STRATÉGIE · CRÉATION</span><h1>Des idées qui prennent <em>forme.</em></h1><p>Branding, packaging et expériences digitales. Découvrez mes projets et les choix créatifs qui leur donnent du sens.</p><button id="playWelcome" type="button" class="primary-button">Découvrir mes projets</button></div>
 </section>
 <!-- Full-screen intro film, without overlaid phrases or text -->
 <section id="intro" class="onboard intro-screen intro-fullscreen" aria-label="Vidéo de présentation" hidden>
@@ -1061,7 +1083,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 04. Actual app and bottom navigation -->
 <div id="app" class="app-shell" hidden>
 <div class="portfolio-top-frame" aria-label="En-tête et navigation">
-<header class="app-header"><button type="button" class="em-link" id="logoHome" aria-label="Ouvrir les éditions">em.</button><span class="top-identity">THE CREATIVE EDITIONS</span><button type="button" class="header-contact" id="topContact" aria-label="Démarrer un projet">Contact</button></header>
+<header class="app-header"><button type="button" class="em-link" id="logoHome" aria-label="Ouvrir les éditions">Elhem Matheli</button><span class="top-identity">THE CREATIVE EDITIONS</span><button type="button" class="header-contact" id="topContact" aria-label="Démarrer un projet">Contact</button></header>
 <nav class="bottom-nav" aria-label="Navigation principale">
 <button type="button" data-nav="editions" aria-current="page" title="Sommaire">Sommaire</button>
 <button type="button" data-nav="logos" title="Logos">Logos</button>
@@ -1074,10 +1096,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="sommaire-head">
   <span class="eyebrow">THE CREATIVE EDITIONS · VOL. 01</span>
   <h2>Sommaire</h2>
-  <p>Quatre univers graphiques. Quatre histoires de marque</p>
+  <p>Découvrez les projets, leurs concepts et leurs applications visuelles.</p>
   <div class="sommaire-rule"><span></span><small id="editionCount">04 PROJETS</small></div>
  </div>
- <div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
+ <div class="category-heading"><strong>Explorer le portfolio</strong><span>Choisissez un univers</span></div><div class="category-carousel" aria-label="Catégories"><button data-category="editions">01 <strong>Branding & packaging</strong></button><button data-category="logos">02 <strong>Identités & logos</strong></button><button data-category="divers">03 <strong>Créations & contenus</strong></button><button data-category="about">04 <strong>À propos & digital</strong></button></div><div id="projectStrip" class="sommaire-list" aria-label="Sommaire des projets"></div>
 
  <section id="clientReview" class="client-review client-review--simple" aria-labelledby="clientReviewTitle">
   <header class="review-simple-head">
@@ -1267,7 +1289,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  </div>
  <div id="creativeWelcome">
    <div class="cw-welcome">
-     <span class="cw-mark" aria-hidden="true">em.</span>
+     
      <div>
        <small>UN PETIT MOT DE ELHEM</small>
        <h3>Bienvenue dans <em>mon atelier créatif</em></h3>
@@ -1331,5 +1353,5 @@ document.querySelectorAll("[data-asset]").forEach(el=>{const src=MEDIA_ASSETS[el
 document.querySelectorAll("[data-poster]").forEach(el=>{const poster=MEDIA_ASSETS[el.dataset.poster];if(poster)el.poster=poster});
 /* Videos are intentionally loaded on user interaction to preserve mobile bandwidth. */
 </script>
-</body>
+<script>document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>document.querySelector('[data-nav="'+b.dataset.category+'"]').click()));</script></body>
 </html>
