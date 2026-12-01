@@ -924,7 +924,7 @@ function openProject(i){
  const url=new URL(location.href);
  url.searchParams.set('projet',p.id);
  history.replaceState({projet:p.id},'',url);
- if(p.id==='herbtresor'){renderHerbBook();window.renderPortfolioCaseStudy?.(p.id,$('#detailContent'));switchView('detail');return;}
+ if(p.id==='herbtresor'){renderHerbBook();switchView('detail');return;}
  if(p.id==='fait-maison'){renderFaitMaisonBook();window.renderPortfolioCaseStudy?.(p.id,$('#detailContent'));switchView('detail');return;}
  if(p.id==='forceclean'){renderForceCleanBook();window.renderPortfolioCaseStudy?.(p.id,$('#detailContent'));switchView('detail');return;}
  if(p.id==='metallux'){renderMetalluxBook();window.renderPortfolioCaseStudy?.(p.id,$('#detailContent'));switchView('detail');return;}
