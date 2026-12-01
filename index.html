@@ -892,17 +892,80 @@ function openProject(i){
  switchView('detail');
 }
 
+function paginateCharter(book, project, name){
+ const cover=document.createElement('section');
+ const image=document.createElement('img');
+ image.src='./assets/projects/'+project+'/portfolio-cover.webp';
+ image.alt='Couverture de la charte graphique '+name;
+ image.width=1448;
+ image.height=1086;
+ cover.className='charter-cover';
+ cover.append(image);
+ book.prepend(cover);
+ book.classList.add('paged-charter');
+ const pages=Array.from(book.children).filter(el=>el.matches('section,footer'));
+ book.querySelector(':scope > nav').hidden=true;
+ const nav=document.createElement('nav');
+ nav.className='fm-navigation charter-navigation';
+ nav.setAttribute('aria-label','Pages de '+name);
+ nav.innerHTML='<button type="button" aria-label="Page précédente">Précédente</button><output aria-live="polite"></output><button type="button" aria-label="Page suivante">Suivante</button>';
+ book.after(nav);
+ const [previous,next]=nav.querySelectorAll('button');
+ let current=0;
+ function show(index,initial=false){
+  if(index<0||index>=pages.length)return;
+  pages[current].classList.remove('turning');
+  current=index;
+  pages.forEach((page,i)=>{page.hidden=i!==current});
+  previous.disabled=current===0;
+  next.disabled=current===pages.length-1;
+  nav.querySelector('output').textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+  if(initial)return;
+  pages[current].classList.add('turning');
+  if(document.activeElement===previous&&previous.disabled)next.focus({preventScroll:true});
+  if(document.activeElement===next&&next.disabled)previous.focus({preventScroll:true});
+  book.scrollIntoView({block:'start'});
+ }
+ previous.onclick=()=>show(current-1);
+ next.onclick=()=>show(current+1);
+ book.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  const index=pages.findIndex(page=>'#'+page.id===link.hash);
+  if(index>=0){event.preventDefault();show(index)}
+ });
+ let start;
+ book.addEventListener('touchstart',event=>{
+  start=event.touches.length===1&&!event.target.closest('button,a,input,select,dialog,canvas,[role="slider"],.mx-uniform-layout')?event.touches[0]:null;
+ },{passive:true});
+ book.addEventListener('touchcancel',()=>{start=null});
+ book.addEventListener('touchend',event=>{
+  if(!start)return;
+  const end=event.changedTouches[0];
+  const dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy))show(current+(dx<0?1:-1));
+ },{passive:true});
+ show(0,true);
+}
+
 /* ForceClean native chapter. Full-bleed animated water and source artwork. */
 function renderForceCleanBook(){
  const detail=document.querySelector('#detailContent');
- if(typeof window.renderForceCleanNative==='function') window.renderForceCleanNative(detail);
+ if(typeof window.renderForceCleanNative==='function'){
+  window.renderForceCleanNative(detail);
+  paginateCharter(detail.querySelector('#fcNative'),'forceclean','ForceClean');
+ }
  else detail.textContent='ForceClean : le chapitre interactif est momentanément indisponible.';
 }
 
 /* MÉTALLUX · original graphic charter, immersive metal edition. */
 function renderMetalluxBook(){
  const detail=document.querySelector('#detailContent');
- if(typeof window.renderMetalluxNative==='function') window.renderMetalluxNative(detail);
+ if(typeof window.renderMetalluxNative==='function'){
+  window.renderMetalluxNative(detail);
+  paginateCharter(detail.querySelector('#mxBook'),'metallux','MÉTALLUX');
+ }
  else detail.textContent='MÉTALLUX : le chapitre interactif est momentanément indisponible.';
 }
 
@@ -1468,5 +1531,15 @@ document.querySelectorAll("[data-poster]").forEach(el=>{const poster=MEDIA_ASSET
 #app #projectStrip .sommaire-cover-1{background-image:url('./assets/projects/fait-maison/portfolio-cover.webp')!important}
 #app #projectStrip .sommaire-cover-2{background-image:url('./assets/projects/forceclean/portfolio-cover.webp')!important}
 #app #projectStrip .sommaire-cover-3{background-image:url('./assets/projects/metallux/portfolio-cover.webp')!important}
+</style><style>
+#detailContent .paged-charter > [hidden]{display:none!important}
+.paged-charter .charter-cover img{display:block;width:100%;height:auto}
+#detailContent .paged-charter .charter-cover{padding:0;margin:0}
+#detailContent .charter-navigation{margin:12px auto;max-width:100%;gap:4px}
+.charter-navigation button{padding-inline:8px}
+.charter-navigation output{min-width:45px}
+@media(prefers-reduced-motion:no-preference){
+ .paged-charter > .turning{transform-origin:left center;--fm-turn:-14deg;animation:fm-page-turn .32s ease}
+}
 </style></body>
 </html>
